@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitPro — Nutrition & Training Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f9fa;
+    --cream: #fefefe;
+    --accent-green: #2ecc71;
+    --accent-lime: #a8e063;
+    --accent-gold: #f4c430;
+    --accent-orange: #ff6b35;
+    --dark: #0d1117;
+    --dark2: #161b22;
+    --mid: #30363d;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a4a6a;
+    --text-light: #8892a4;
+    --glass: rgba(255,255,255,0.7);
+    --shadow-soft: 0 8px 40px rgba(0,0,0,0.08);
+    --shadow-mid: 0 20px 60px rgba(0,0,0,0.12);
+    --shadow-strong: 0 30px 80px rgba(0,0,0,0.18);
+    --radius: 24px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ───────────── NAV ───────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.04);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #2ecc71, #27ae60, #1abc9c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--accent-orange); -webkit-text-fill-color: var(--accent-orange); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links a:hover { color: var(--accent-green); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white !important;
+    padding: 10px 26px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 20px rgba(46,204,113,0.3);
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(46,204,113,0.4) !important;
+    color: white !important;
+  }
+
+  /* ───────────── HERO ───────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #ffffff 0%, #f0fff4 40%, #e8f5e9 100%);
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orb-float 8s ease-in-out infinite alternate;
+  }
+
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(46,204,113,0.18) 0%, transparent 70%);
+    top: -200px; right: -200px;
+  }
+
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(168,224,99,0.15) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    animation-delay: -4s;
+  }
+
+  .orb-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+    top: 40%; left: 40%;
+    animation-delay: -2s;
+  }
+
+  @keyframes orb-float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -30px) scale(1.1); }
+  }
+
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(46,204,113,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,204,113,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 700px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(46,204,113,0.1);
+    border: 1px solid rgba(46,204,113,0.25);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #27ae60;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: #2ecc71;
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, #2ecc71 0%, #1abc9c 50%, #27ae60 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(46,204,113,0.35);
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 50px rgba(46,204,113,0.45);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--text-dark);
+    border: 1.5px solid rgba(0,0,0,0.12);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-secondary:hover {
+    border-color: #2ecc71;
+    color: #27ae60;
+    transform: translateY(-3px);
+  }
+
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center;
+    margin-top: 64px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #27ae60;
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 4px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* ───────────── FLOATING CARDS ───────────── */
+  .hero-visuals {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  }
+
+  .float-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    font-size: 0.82rem;
+    font-weight: 600;
+    animation: float 6s ease-in-out infinite;
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+
+  .fc1 { top: 22%; left: 5%; animation-delay: 0s; color: #27ae60; }
+  .fc2 { top: 60%; left: 3%; animation-delay: -2s; color: #e74c3c; }
+  .fc3 { top: 18%; right: 5%; animation-delay: -1s; color: #f39c12; }
+  .fc4 { bottom: 25%; right: 4%; animation-delay: -3s; color: #8e44ad; }
+
+  .float-card .fc-icon { font-size: 1.4rem; margin-bottom: 4px; display: block; }
+  .float-card .fc-val { font-size: 1.1rem; color: var(--text-dark); }
+  .float-card .fc-label { font-size: 0.72rem; color: var(--text-light); font-weight: 400; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(1deg); }
+  }
+
+  /* ───────────── SECTION COMMONS ───────────── */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #27ae60;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    max-width: 600px;
+    font-weight: 300;
+  }
+
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto; }
+
+  /* ───────────── MACROS SECTION ───────────── */
+  .macros-section {
+    background: linear-gradient(160deg, #0d1117 0%, #161b22 60%, #0d1117 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .macros-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(46,204,113,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(168,224,99,0.06) 0%, transparent 50%);
+  }
+
+  .macros-section .section-label { color: #2ecc71; }
+  .macros-section .section-title { color: white; }
+  .macros-section .section-sub { color: rgba(255,255,255,0.6); }
+
+  .macros-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .macro-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .macro-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .macro-card.protein::before { background: linear-gradient(90deg, #2ecc71, #1abc9c); }
+  .macro-card.carbs::before { background: linear-gradient(90deg, #f39c12, #e67e22); }
+  .macro-card.fats::before { background: linear-gradient(90deg, #9b59b6, #8e44ad); }
+
+  .macro-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.07);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+  }
+
+  .macro-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .macro-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .macro-desc {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .macro-range {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .macro-card.protein .macro-range { color: #2ecc71; }
+  .macro-card.carbs .macro-range { color: #f39c12; }
+  .macro-card.fats .macro-range { color: #9b59b6; }
+
+  .macro-range span {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.4);
+    font-family: 'DM Sans', sans-serif;
+    margin-left: 6px;
+  }
+
+  /* ───────────── EAT / AVOID ───────────── */
+  .food-section { background: var(--off-white); }
+
+  .food-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 60px;
+  }
+
+  .food-col {
+    background: white;
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .food-col-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .col-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .col-icon.green { background: rgba(46,204,113,0.1); }
+  .col-icon.red { background: rgba(231,76,60,0.1); }
+
+  .food-col-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .food-col-header p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .food-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    transition: all 0.2s;
+  }
+
+  .food-item:last-child { border-bottom: none; }
+  .food-item:hover { transform: translateX(4px); }
+
+  .food-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .food-dot.green { background: #2ecc71; box-shadow: 0 0 10px rgba(46,204,113,0.4); }
+  .food-dot.red { background: #e74c3c; box-shadow: 0 0 10px rgba(231,76,60,0.3); }
+
+  .food-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+  }
+
+  .food-why {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  /* ───────────── TRAINING SECTION ───────────── */
+  .training-section {
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .training-section::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(46,204,113,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .training-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .training-card {
+    background: var(--off-white);
+    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .training-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-mid);
+  }
+
+  .training-card-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .training-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+  }
+
+  .training-card p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .training-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: rgba(46,204,113,0.1);
+    color: #27ae60;
+    border: 1px solid rgba(46,204,113,0.2);
+  }
+
+  .training-tag.orange {
+    background: rgba(255,107,53,0.1);
+    color: #e74c3c;
+    border-color: rgba(255,107,53,0.2);
+  }
+
+  .training-tag.blue {
+    background: rgba(52,152,219,0.1);
+    color: #2980b9;
+    border-color: rgba(52,152,219,0.2);
+  }
+
+  .training-tag.purple {
+    background: rgba(155,89,182,0.1);
+    color: #8e44ad;
+    border-color: rgba(155,89,182,0.2);
+  }
+
+  .training-right { display: flex; flex-direction: column; gap: 20px; }
+
+  /* ───────────── MUSCLE GROUPS ───────────── */
+  .muscle-section {
+    background: linear-gradient(160deg, #f0fff4 0%, #e8f5e9 50%, #f0fff4 100%);
+  }
+
+  .muscle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .muscle-card {
+    background: white;
+    border-radius: 18px;
+    padding: 26px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(46,204,113,0.1);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .muscle-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-mid);
+    border-color: rgba(46,204,113,0.3);
+  }
+
+  .muscle-emoji { font-size: 2.8rem; display: block; margin-bottom: 12px; }
+
+  .muscle-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .muscle-exercises {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .muscle-card .muscle-tip {
+    margin-top: 12px;
+    font-size: 0.72rem;
+    font-family: 'Space Mono', monospace;
+    color: #27ae60;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  /* ───────────── MEAL TIMING ───────────── */
+  .timing-section { background: white; }
+
+  .timeline {
+    position: relative;
+    margin-top: 60px;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #2ecc71, #27ae60, #1abc9c, transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 40px 50px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -30px;
+    top: 8px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #2ecc71;
+    box-shadow: 0 0 0 4px rgba(46,204,113,0.15);
+  }
+
+  .timeline-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #27ae60;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .timeline-desc {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  .timeline-foods {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 12px;
+  }
+
+  .food-chip {
+    background: rgba(46,204,113,0.08);
+    border: 1px solid rgba(46,204,113,0.2);
+    color: #27ae60;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+  }
+
+  /* ───────────── SUPPLEMENTS ───────────── */
+  .supplements-section {
+    background: #0d1117;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .supplements-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(46,204,113,0.1) 0%, transparent 60%);
+  }
+
+  .supplements-section .section-title { color: white; }
+  .supplements-section .section-sub { color: rgba(255,255,255,0.55); }
+
+  .supps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .supp-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.3s;
+  }
+
+  .supp-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(46,204,113,0.3);
+    transform: translateY(-4px);
+  }
+
+  .supp-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+
+  .supp-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 6px;
+  }
+
+  .supp-desc {
+    font-size: 0.84rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .supp-dose {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: #2ecc71;
+    font-weight: 700;
+  }
+
+  /* ───────────── BMI / CALCULATOR ───────────── */
+  .calc-section { background: var(--off-white); }
+
+  .calc-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 48px;
+    box-shadow: var(--shadow-mid);
+    max-width: 600px;
+    margin: 60px auto 0;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .calc-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 32px;
+    color: var(--text-dark);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input, .form-group select {
+    padding: 14px 18px;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+    outline: none;
+    background: var(--off-white);
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    border-color: #2ecc71;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(46,204,113,0.1);
+  }
+
+  .calc-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(46,204,113,0.3);
+  }
+
+  .calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(46,204,113,0.4);
+  }
+
+  .calc-result {
+    display: none;
+    margin-top: 24px;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(46,204,113,0.06), rgba(26,188,156,0.06));
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(46,204,113,0.2);
+    text-align: center;
+  }
+
+  .calc-result.show { display: block; }
+
+  .result-bmi {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #27ae60;
+  }
+
+  .result-cat {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-mid);
+    margin-top: 4px;
+  }
+
+  .result-calories {
+    margin-top: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+  }
+
+  /* ───────────── TIPS / RULES ───────────── */
+  .tips-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0fff4 100%);
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .tip-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tip-card::before {
+    content: attr(data-num);
+    position: absolute;
+    right: 20px; top: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(46,204,113,0.06);
+    line-height: 1;
+  }
+
+  .tip-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-mid);
+  }
+
+  .tip-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+
+  .tip-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .tip-card p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  /* ───────────── CTA ───────────── */
+  .cta-section {
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 40%, #1abc9c 100%);
+    text-align: center;
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 50%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    color: white;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .cta-section p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .btn-white {
+    background: white;
+    color: #27ae60;
+    border: none;
+    padding: 18px 44px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .btn-white:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.2);
+  }
+
+  /* ───────────── FOOTER ───────────── */
+  footer {
+    background: #0d1117;
+    color: white;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  footer .logo { font-size: 1.5rem; }
+
+  .footer-desc {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    margin-top: 12px;
+  }
+
+  .footer-col h5 {
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: #2ecc71; }
+
+  .footer-bottom {
+    background: #0d1117;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ───────────── SCROLL ANIMATIONS ───────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered delays */
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .stagger-4 { transition-delay: 0.4s; }
+  .stagger-5 { transition-delay: 0.5s; }
+  .stagger-6 { transition-delay: 0.6s; }
+
+  /* ───────────── PROGRESS RINGS ───────────── */
+  .macro-ring-container {
+    display: flex; justify-content: center; gap: 40px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ring-item { text-align: center; }
+
+  .ring-item svg { transform: rotate(-90deg); }
+
+  .ring-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .ring-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  @keyframes ring-fill {
+    from { stroke-dashoffset: 201; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .macros-grid, .supps-grid { grid-template-columns: 1fr; }
+    .food-columns { grid-template-columns: 1fr; }
+    .training-layout { grid-template-columns: 1fr; gap: 40px; }
+    .muscle-grid { grid-template-columns: repeat(2, 1fr); }
+    .tips-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .float-card { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Fit<span>Pro</span></div>
+  <ul class="nav-links">
+    <li><a href="#nutrition">Nutrition</a></li>
+    <li><a href="#food">Foods</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#timing">Meal Timing</a></li>
+    <li><a href="#supplements">Supplements</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#cta" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="grid-lines"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Floating cards -->
+  <div class="hero-visuals">
+    <div class="float-card fc1">
+      <span class="fc-icon">💪</span>
+      <div class="fc-val">320g</div>
+      <div class="fc-label">Daily Protein</div>
+    </div>
+    <div class="float-card fc2">
+      <span class="fc-icon">🔥</span>
+      <div class="fc-val">2,450</div>
+      <div class="fc-label">Calories Burned</div>
+    </div>
+    <div class="float-card fc3">
+      <span class="fc-icon">🥗</span>
+      <div class="fc-val">Clean</div>
+      <div class="fc-label">Meal Logged</div>
+    </div>
+    <div class="float-card fc4">
+      <span class="fc-icon">📈</span>
+      <div class="fc-val">+8.4%</div>
+      <div class="fc-label">Muscle Gain</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Science-backed fitness intelligence
+    </div>
+    <h1>
+      Fuel Your Body,
+      <span class="highlight">Transform Your Life</span>
+    </h1>
+    <p>Complete nutrition intelligence and training science. Know exactly what to eat, when to eat, and how to train for maximum results.</p>
+    <div class="hero-buttons">
+      <a href="#nutrition" class="btn-primary">Explore Nutrition Guide</a>
+      <a href="#calculator" class="btn-secondary">Calculate My Macros</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">500+</span>
+        <div class="stat-label">Foods Analyzed</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">50+</span>
+        <div class="stat-label">Training Protocols</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">12</span>
+        <div class="stat-label">Muscle Groups</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MACROS / NUTRITION -->
+<section class="macros-section" id="nutrition">
+  <div style="position:relative;z-index:1">
+    <span class="section-label">Macronutrients</span>
+    <div class="section-title">The Three Pillars<br>of Nutrition</div>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55)">Every meal you eat is composed of three macronutrients. Understanding them is the foundation of optimizing your body composition.</p>
+
+    <div class="macro-ring-container fade-up">
+      <div class="ring-item">
+        <svg width="90" height="90" viewBox="0 0 70 70">
+          <circle cx="35" cy="35" r="32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+          <circle cx="35" cy="35" r="32" fill="none" stroke="#2ecc71" stroke-width="6"
+            stroke-dasharray="201" stroke-dashoffset="60" stroke-linecap="round"
+            style="animation: ring-fill 1.5s ease forwards;"/>
+        </svg>
+        <div class="ring-val">30%</div>
+        <div class="ring-label">Protein</div>
+      </div>
+      <div class="ring-item">
+        <svg width="90" height="90" viewBox="0 0 70 70">
+          <circle cx="35" cy="35" r="32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+          <circle cx="35" cy="35" r="32" fill="none" stroke="#f39c12" stroke-width="6"
+            stroke-dasharray="201" stroke-dashoffset="80" stroke-linecap="round"
+            style="animation: ring-fill 1.5s 0.3s ease forwards;"/>
+        </svg>
+        <div class="ring-val">40%</div>
+        <div class="ring-label">Carbohydrates</div>
+      </div>
+      <div class="ring-item">
+        <svg width="90" height="90" viewBox="0 0 70 70">
+          <circle cx="35" cy="35" r="32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+          <circle cx="35" cy="35" r="32" fill="none" stroke="#9b59b6" stroke-width="6"
+            stroke-dasharray="201" stroke-dashoffset="141" stroke-linecap="round"
+            style="animation: ring-fill 1.5s 0.6s ease forwards;"/>
+        </svg>
+        <div class="ring-val">30%</div>
+        <div class="ring-label">Healthy Fats</div>
+      </div>
+    </div>
+
+    <div class="macros-grid">
+      <div class="macro-card protein fade-up stagger-1">
+        <span class="macro-icon">🥩</span>
+        <div class="macro-name">Protein</div>
+        <p class="macro-desc">The building block of muscle tissue. Essential for repair, growth, and recovery after exercise. Keeps you full and preserves lean mass during fat loss.</p>
+        <div class="macro-range">1.6–2.2g <span>per kg bodyweight / day</span></div>
+      </div>
+      <div class="macro-card carbs fade-up stagger-2">
+        <span class="macro-icon">🌾</span>
+        <div class="macro-name">Carbohydrates</div>
+        <p class="macro-desc">Your body's primary energy currency. Powers high-intensity training, fuels the brain, and replenishes glycogen stores after workouts.</p>
+        <div class="macro-range">3–5g <span>per kg bodyweight / day (active)</span></div>
+      </div>
+      <div class="macro-card fats fade-up stagger-3">
+        <span class="macro-icon">🥑</span>
+        <div class="macro-name">Healthy Fats</div>
+        <p class="macro-desc">Critical for hormone production, including testosterone. Supports joint health, vitamin absorption, and sustained energy between meals.</p>
+        <div class="macro-range">0.8–1.2g <span>per kg bodyweight / day</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOODS: EAT & AVOID -->
+<section class="food-section" id="food">
+  <div class="text-center">
+    <span class="section-label">Dietary Guide</span>
+    <div class="section-title">What to Eat &<br>What to Avoid</div>
+    <p class="section-sub">Not all foods are created equal. Fuel your training with the right choices and eliminate the ones slowing your progress.</p>
+  </div>
+
+  <div class="food-columns">
+    <!-- EAT -->
+    <div class="food-col fade-up stagger-1">
+      <div class="food-col-header">
+        <div class="col-icon green">✅</div>
+        <div>
+          <h3>Eat These Foods</h3>
+          <p>Performance-optimized choices</p>
+        </div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Chicken Breast & Turkey</div><div class="food-why">Lean protein (31g/100g), low fat, amino acid complete — ideal for muscle synthesis</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Eggs & Egg Whites</div><div class="food-why">Perfect BV of 100, rich in leucine — the most anabolic amino acid for muscle building</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Salmon & Tuna</div><div class="food-why">Omega-3 fatty acids reduce inflammation, support recovery, and improve insulin sensitivity</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Brown Rice & Oats</div><div class="food-why">Complex carbs with sustained energy release, rich in fiber, support glycogen replenishment</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Sweet Potato</div><div class="food-why">High in complex carbs, potassium, and Vitamin A — great pre-workout fuel</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Avocado</div><div class="food-why">Monounsaturated fats boost testosterone, potassium helps muscle contractions</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Greek Yogurt & Cottage Cheese</div><div class="food-why">Slow-digesting casein protein — perfect before bed to prevent muscle breakdown overnight</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Broccoli, Spinach & Kale</div><div class="food-why">Micronutrient-dense, reduce estrogen via DIM, support overall health and recovery</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Berries & Bananas</div><div class="food-why">Antioxidants fight exercise-induced oxidative stress; bananas replenish potassium post-workout</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot green"></div>
+        <div><div class="food-name">Legumes & Lentils</div><div class="food-why">Plant protein + fiber combo, steady blood sugar, great for vegetarian athletes</div></div>
+      </div>
+    </div>
+
+    <!-- AVOID -->
+    <div class="food-col fade-up stagger-2">
+      <div class="food-col-header">
+        <div class="col-icon red">🚫</div>
+        <div>
+          <h3>Foods to Avoid</h3>
+          <p>Performance killers & progress blockers</p>
+        </div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Sugary Drinks & Soda</div><div class="food-why">Empty calories spike insulin rapidly, promote fat storage, crash energy levels</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Fast Food & Fried Foods</div><div class="food-why">Trans fats increase inflammation, impair recovery, and elevate cortisol levels</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">White Bread & Refined Carbs</div><div class="food-why">Stripped of nutrients, spike blood sugar rapidly, lack fiber and micronutrients</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Alcohol</div><div class="food-why">Inhibits protein synthesis by up to 37%, disrupts testosterone, impairs sleep quality</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Processed Snacks & Chips</div><div class="food-why">High in sodium, seed oils and preservatives that cause bloating and inflammation</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Pastries & Candy</div><div class="food-why">High sugar triggers triglyceride storage, promotes visceral fat accumulation</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Margarine & Vegetable Oils</div><div class="food-why">Omega-6 dominant, pro-inflammatory, linked to reduced athletic performance</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Diet Sodas & Artificial Sweeteners</div><div class="food-why">Disrupt gut microbiome, may increase cravings, linked to metabolic dysfunction</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Excessive Dairy (full-fat)</div><div class="food-why">High saturated fat intake can elevate LDL and reduce cardiovascular efficiency</div></div>
+      </div>
+      <div class="food-item">
+        <div class="food-dot red"></div>
+        <div><div class="food-name">Pre-packaged Protein Bars</div><div class="food-why">Often contain hidden sugars, soy protein isolate, and artificial fillers</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING SECTION -->
+<section class="training-section" id="training">
+  <span class="section-label">Muscle Training</span>
+  <div class="section-title">Train Smarter,<br>Not Just Harder</div>
+  <p class="section-sub">The most effective training programs combine progressive overload, adequate recovery, and intelligent exercise selection.</p>
+
+  <div class="training-layout">
+    <div>
+      <div class="training-card fade-up">
+        <span class="training-card-icon">📊</span>
+        <h4>Progressive Overload</h4>
+        <p>The #1 principle of strength training. Consistently increase weight, reps, or sets over time to continually challenge your muscles and force adaptation.</p>
+        <span class="training-tag">Foundation Principle</span>
+      </div>
+
+      <div class="training-card fade-up stagger-2" style="margin-top:20px">
+        <span class="training-card-icon">🔄</span>
+        <h4>Training Frequency</h4>
+        <p>Each muscle group should be trained 2–3 times per week for optimal growth. Evidence shows higher frequency outperforms once-per-week splits for hypertrophy.</p>
+        <span class="training-tag blue">2–3x / Week Per Group</span>
+      </div>
+
+      <div class="training-card fade-up stagger-3" style="margin-top:20px">
+        <span class="training-card-icon">⚡</span>
+        <h4>Rep Range Science</h4>
+        <p>Hypertrophy occurs in 6–30 rep ranges. Heavy sets (1–5) build neural strength. Moderate (8–15) maximize muscle growth. High reps (20–30) improve endurance and metabolic stress.</p>
+        <span class="training-tag orange">6–30 Rep Sweet Spot</span>
+      </div>
+    </div>
+
+    <div class="training-right fade-up stagger-2">
+      <div class="training-card">
+        <span class="training-card-icon">😴</span>
+        <h4>Recovery & Sleep</h4>
+        <p>Muscles grow during rest, not during training. Aim for 7–9 hours of sleep — growth hormone peaks during deep sleep phases. Overtraining is real and destroys progress.</p>
+        <span class="training-tag purple">7–9 Hours Sleep</span>
+      </div>
+      <div class="training-card">
+        <span class="training-card-icon">💧</span>
+        <h4>Hydration</h4>
+        <p>Even 2% dehydration reduces performance by up to 20%. Drink 35–45ml per kg bodyweight daily. Add 500–700ml per hour of intense exercise.</p>
+        <span class="training-tag blue">35–45ml / kg / Day</span>
+      </div>
+      <div class="training-card">
+        <span class="training-card-icon">🧘</span>
+        <h4>Deload Weeks</h4>
+        <p>Every 4–8 weeks, reduce training volume by 40–50%. Deloads prevent overtraining, reduce injury risk, and allow supercompensation — coming back stronger.</p>
+        <span class="training-tag">Every 4–8 Weeks</span>
+      </div>
+      <div class="training-card">
+        <span class="training-card-icon">🎯</span>
+        <h4>Mind-Muscle Connection</h4>
+        <p>Actively focusing on the target muscle during each rep increases EMG activation by 20–60%. Slow down the eccentric phase and feel every contraction.</p>
+        <span class="training-tag orange">Focus Driven</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSCLE GROUPS -->
+<section class="muscle-section">
+  <div class="text-center">
+    <span class="section-label">Anatomy & Exercises</span>
+    <div class="section-title">Target Every<br>Muscle Group</div>
+    <p class="section-sub">A complete physique requires systematic targeting of all major muscle groups with the right exercises and volume.</p>
+  </div>
+
+  <div class="muscle-grid">
+    <div class="muscle-card fade-up stagger-1">
+      <span class="muscle-emoji">🫶</span>
+      <div class="muscle-name">Chest</div>
+      <div class="muscle-exercises">Bench Press, Incline DB Press, Cable Flyes, Dips</div>
+      <div class="muscle-tip">16–20 SETS / WEEK</div>
+    </div>
+    <div class="muscle-card fade-up stagger-2">
+      <span class="muscle-emoji">🔙</span>
+      <div class="muscle-name">Back</div>
+      <div class="muscle-exercises">Pull-Ups, Barbell Rows, Lat Pulldown, Seated Row</div>
+      <div class="muscle-tip">16–22 SETS / WEEK</div>
+    </div>
+    <div class="muscle-card fade-up stagger-3">
+      <span class="muscle-emoji">💪</span>
+      <div class="muscle-name">Shoulders</div>
+      <div class="muscle-exercises">OHP, Lateral Raise, Face Pulls, Arnold Press</div>
+      <div class="muscle-tip">16–22 SETS / WEEK</div>
+    </div>
+    <div class="muscle-card fade-up stagger-4">
+      <span class="muscle-emoji">🦾</span>
+      <div class="muscle-name">Arms</div>
+      <div class="muscle-exercises">Barbell Curl, Skull Crusher, Hammer Curl, Dips</div>
+      <div class="muscle-tip">10–14 SETS / WEEK</div>
+    </div>
+    <div class="muscle-card fade-up stagger-1">
+      <span class="muscle-emoji">🦵</span>
+      <div class="muscle-name">Quadriceps</div>
+      <div class="muscle-exercises">Squats, Leg Press, Hack Squat, Leg Extension</div>
+      <div class="muscle-tip">16–20 SETS / WEEK</div>
+    </div>
+    <div class="muscle-card fade-up stagger-2">
+      <span class="muscle-emoji">🍑</span>
+      <div class="muscle-name">Glutes & Hamstrings</div>
+      <div class="muscle-exercises">RDL, Hip Thrust, Leg Curl, Bulgarian Split Squat</div>
+      <div class="muscle-tip">14–20 SETS / WEEK</div>
+    </div>
+    <div class="muscle-card fade-up stagger-3">
+      <span class="muscle-emoji">🏃</span>
+      <div class="muscle-name">Calves</div>
+      <div class="muscle-exercises">Standing Calf Raise, Seated Raise, Calf Press</div>
+      <div class="muscle-tip">12–16 SETS / WEEK</div>
+    </div>
+    <div class="muscle-card fade-up stagger-4">
+      <span class="muscle-emoji">🪨</span>
+      <div class="muscle-name">Core & Abs</div>
+      <div class="muscle-exercises">Cable Crunch, Plank, Hanging Leg Raise, Ab Wheel</div>
+      <div class="muscle-tip">10–16 SETS / WEEK</div>
+    </div>
+  </div>
+</section>
+
+<!-- MEAL TIMING -->
+<section class="timing-section" id="timing">
+  <span class="section-label">Nutrient Timing</span>
+  <div class="section-title">When You Eat<br>Matters Too</div>
+  <p class="section-sub">Strategic meal timing optimizes energy levels, training performance, muscle protein synthesis, and recovery.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-time">6:30 AM — Wake Up</div>
+      <div class="timeline-title">Morning Foundation</div>
+      <p class="timeline-desc">Break your overnight fast with a protein-rich meal to halt muscle catabolism and kickstart protein synthesis. Pair with complex carbs for sustained morning energy.</p>
+      <div class="timeline-foods">
+        <span class="food-chip">4 Whole Eggs</span>
+        <span class="food-chip">Oatmeal + Berries</span>
+        <span class="food-chip">Greek Yogurt</span>
+        <span class="food-chip">Coffee / Green Tea</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-time">10:00 AM — Mid Morning</div>
+      <div class="timeline-title">Fueling Snack</div>
+      <p class="timeline-desc">A light protein-rich snack keeps amino acids circulating and prevents energy dips before lunch. Ideal for those with a higher caloric target.</p>
+      <div class="timeline-foods">
+        <span class="food-chip">Cottage Cheese</span>
+        <span class="food-chip">Almonds (30g)</span>
+        <span class="food-chip">Apple</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-time">1:00 PM — Pre-Workout (–2h)</div>
+      <div class="timeline-title">Pre-Training Lunch</div>
+      <p class="timeline-desc">Prioritize complex carbs and moderate protein 90–120 minutes before training. Avoid high fat here — it slows digestion and blunts energy availability.</p>
+      <div class="timeline-foods">
+        <span class="food-chip">Chicken Breast</span>
+        <span class="food-chip">Brown Rice</span>
+        <span class="food-chip">Steamed Broccoli</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-time">3:00 PM — Training Window</div>
+      <div class="timeline-title">Intra-Workout</div>
+      <p class="timeline-desc">Stay hydrated. For sessions over 60 mins, sip a fast-digesting carb drink (e.g., Gatorade or simple dextrose) to maintain performance in the later sets.</p>
+      <div class="timeline-foods">
+        <span class="food-chip">Water (700ml+)</span>
+        <span class="food-chip">Electrolytes</span>
+        <span class="food-chip">Banana (opt.)</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-time">5:00 PM — Post-Workout</div>
+      <div class="timeline-title">Anabolic Window</div>
+      <p class="timeline-desc">Get 30–50g protein + 50–80g fast carbs within 30–60 minutes post-training. This is when muscle protein synthesis is elevated and glycogen reloading is most efficient.</p>
+      <div class="timeline-foods">
+        <span class="food-chip">Whey Protein Shake</span>
+        <span class="food-chip">Rice Cakes</span>
+        <span class="food-chip">Banana</span>
+        <span class="food-chip">Dextrose (optional)</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-time">7:30 PM — Dinner</div>
+      <div class="timeline-title">Evening Recovery Meal</div>
+      <p class="timeline-desc">Larger balanced meal with protein, moderate carbs, and healthy fats. This is your main recovery nutrition, supporting tissue repair throughout the night.</p>
+      <div class="timeline-foods">
+        <span class="food-chip">Salmon / Beef</span>
+        <span class="food-chip">Sweet Potato</span>
+        <span class="food-chip">Avocado</span>
+        <span class="food-chip">Mixed Greens</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-time">10:00 PM — Before Bed</div>
+      <div class="timeline-title">Nighttime Protein</div>
+      <p class="timeline-desc">Casein protein digests slowly over 7–8 hours, providing a sustained amino acid drip during overnight fasting. Reduces overnight muscle catabolism significantly.</p>
+      <div class="timeline-foods">
+        <span class="food-chip">Cottage Cheese</span>
+        <span class="food-chip">Casein Shake</span>
+        <span class="food-chip">Almonds (20g)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPLEMENTS -->
+<section class="supplements-section" id="supplements">
+  <div style="position:relative;z-index:1">
+    <div class="text-center">
+      <span class="section-label">Supplementation</span>
+      <div class="section-title">Evidence-Based<br>Supplements</div>
+      <p class="section-sub" style="color:rgba(255,255,255,0.55);margin:0 auto">These supplements have the most robust scientific backing for performance, recovery, and body composition.</p>
+    </div>
+
+    <div class="supps-grid">
+      <div class="supp-card fade-up stagger-1">
+        <span class="supp-icon">🥛</span>
+        <div class="supp-name">Whey Protein</div>
+        <p class="supp-desc">Fast-absorbing complete protein. Ideal post-workout. Contains all essential amino acids with high leucine content for maximal MPS stimulation.</p>
+        <div class="supp-dose">📊 25–50g / serving post-workout</div>
+      </div>
+      <div class="supp-card fade-up stagger-2">
+        <span class="supp-icon">⚡</span>
+        <div class="supp-name">Creatine Monohydrate</div>
+        <p class="supp-desc">The most studied and effective supplement in sports science. Increases phosphocreatine stores, improving strength, power output, and muscle volumization.</p>
+        <div class="supp-dose">📊 3–5g daily (no loading needed)</div>
+      </div>
+      <div class="supp-card fade-up stagger-3">
+        <span class="supp-icon">☕</span>
+        <div class="supp-name">Caffeine</div>
+        <p class="supp-desc">Proven ergogenic aid. Reduces perceived effort, increases endurance, improves strength by 3–5%, and enhances focus. Best taken 30–60 min pre-workout.</p>
+        <div class="supp-dose">📊 3–6mg per kg bodyweight</div>
+      </div>
+      <div class="supp-card fade-up stagger-1">
+        <span class="supp-icon">🐟</span>
+        <div class="supp-name">Omega-3 Fish Oil</div>
+        <p class="supp-desc">EPA & DHA reduce exercise-induced inflammation, support cardiovascular health, improve insulin sensitivity, and may directly boost muscle protein synthesis.</p>
+        <div class="supp-dose">📊 2–4g EPA+DHA daily</div>
+      </div>
+      <div class="supp-card fade-up stagger-2">
+        <span class="supp-icon">☀️</span>
+        <div class="supp-name">Vitamin D3</div>
+        <p class="supp-desc">Deficiency is linked to reduced testosterone, muscle weakness, and poor recovery. Optimal levels support bone density, immune function, and hormonal health.</p>
+        <div class="supp-dose">📊 2,000–5,000 IU daily with K2</div>
+      </div>
+      <div class="supp-card fade-up stagger-3">
+        <span class="supp-icon">🧲</span>
+        <div class="supp-name">Magnesium</div>
+        <p class="supp-desc">Involved in 300+ enzymatic reactions. Supports sleep quality, testosterone production, muscle relaxation, and reduces exercise-induced muscle cramps.</p>
+        <div class="supp-dose">📊 200–400mg Glycinate form at night</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BMI CALCULATOR -->
+<section class="calc-section" id="calculator">
+  <div class="text-center">
+    <span class="section-label">Smart Tools</span>
+    <div class="section-title">Calculate Your<br>Daily Needs</div>
+    <p class="section-sub">Get a personalized estimate of your BMI and daily caloric needs based on your goals and activity level.</p>
+  </div>
+
+  <div class="calc-card fade-up">
+    <h3>🧮 Personal Calculator</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Age (years)</label>
+        <input type="number" id="age" placeholder="e.g. 28" min="10" max="100">
+      </div>
+      <div class="form-group">
+        <label>Sex</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Weight (kg)</label>
+        <input type="number" id="weight" placeholder="e.g. 75" min="30" max="250">
+      </div>
+      <div class="form-group">
+        <label>Height (cm)</label>
+        <input type="number" id="height" placeholder="e.g. 175" min="100" max="250">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Activity Level</label>
+      <select id="activity">
+        <option value="1.2">Sedentary (desk job, no exercise)</option>
+        <option value="1.375">Lightly Active (1–3 days/week)</option>
+        <option value="1.55" selected>Moderately Active (3–5 days/week)</option>
+        <option value="1.725">Very Active (6–7 days/week)</option>
+        <option value="1.9">Athlete (2x/day, physical job)</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin-top:12px">
+      <label>Goal</label>
+      <select id="goal">
+        <option value="cut">Fat Loss (Cutting)</option>
+        <option value="maintain" selected>Maintain / Recomposition</option>
+        <option value="bulk">Muscle Gain (Bulking)</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calculate()">Calculate My Stats</button>
+    <div class="calc-result" id="result">
+      <div class="result-bmi" id="bmi-val">—</div>
+      <div class="result-cat" id="bmi-cat">—</div>
+      <div class="result-calories" id="cal-val" style="margin-top:20px;font-size:1rem;color:#27ae60;font-weight:700;"></div>
+      <div id="macro-breakdown" style="margin-top:12px;font-size:0.85rem;color:var(--text-mid);line-height:1.8;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-section" id="tips">
+  <div class="text-center">
+    <span class="section-label">Pro Tips</span>
+    <div class="section-title">10 Rules of<br>Peak Performance</div>
+    <p class="section-sub">Master these fundamentals and you'll outperform 95% of people in the gym.</p>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card fade-up stagger-1" data-num="01">
+      <span class="tip-icon">🏋️</span>
+      <h4>Compound First, Isolation Second</h4>
+      <p>Always start with big compound movements (squat, bench, deadlift, OHP, row) when you're freshest. Isolations are the finishing tool.</p>
+    </div>
+    <div class="tip-card fade-up stagger-2" data-num="02">
+      <span class="tip-icon">🍳</span>
+      <h4>Hit Your Protein Target Daily</h4>
+      <p>This is non-negotiable. 1.6–2.2g per kg bodyweight every day. No supplement replaces adequate dietary protein.</p>
+    </div>
+    <div class="tip-card fade-up stagger-3" data-num="03">
+      <span class="tip-icon">📓</span>
+      <h4>Track Your Lifts</h4>
+      <p>If you're not tracking your workouts, you're guessing. Use a log to ensure progressive overload is actually happening over time.</p>
+    </div>
+    <div class="tip-card fade-up stagger-1" data-num="04">
+      <span class="tip-icon">😴</span>
+      <h4>Prioritize Sleep Above All</h4>
+      <p>One night of 5-hour sleep reduces testosterone by 10–15% and impairs muscle protein synthesis. Sleep is the most anabolic tool you have.</p>
+    </div>
+    <div class="tip-card fade-up stagger-2" data-num="05">
+      <span class="tip-icon">🔁</span>
+      <h4>Master One Program First</h4>
+      <p>Program hopping kills progress. Run a proven program for 12+ weeks before switching. Consistency beats novelty every single time.</p>
+    </div>
+    <div class="tip-card fade-up stagger-3" data-num="06">
+      <span class="tip-icon">🧠</span>
+      <h4>Stress Management Matters</h4>
+      <p>Chronic stress elevates cortisol, which breaks down muscle, promotes fat storage, and directly opposes testosterone. Meditate, walk, breathe.</p>
+    </div>
+    <div class="tip-card fade-up stagger-1" data-num="07">
+      <span class="tip-icon">🥗</span>
+      <h4>Eat Whole Foods 80% of the Time</h4>
+      <p>Allow flexibility without obsession. The 80/20 principle sustains long-term adherence better than rigid perfection that leads to bingeing.</p>
+    </div>
+    <div class="tip-card fade-up stagger-2" data-num="08">
+      <span class="tip-icon">🚶</span>
+      <h4>Walk 7,000–10,000 Steps Daily</h4>
+      <p>NEAT (Non-Exercise Activity Thermogenesis) can account for 300–500 extra calories burned daily. Walking is underrated for fat loss.</p>
+    </div>
+    <div class="tip-card fade-up stagger-3" data-num="09">
+      <span class="tip-icon">🩺</span>
+      <h4>Get Regular Blood Work</h4>
+      <p>Check testosterone, vitamin D, iron, thyroid, and metabolic panel annually. You can't optimize what you don't measure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2>Start Your<br>Transformation Today</h2>
+  <p>Join thousands of people using science-backed nutrition and training principles to build their best body.</p>
+  <button class="btn-white">Get Your Free Plan →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo">Fit<span style="-webkit-text-fill-color:#ff6b35;color:#ff6b35">Pro</span></div>
+    <p class="footer-desc">Science-backed nutrition intelligence and training guidance for serious athletes and fitness enthusiasts.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Nutrition</h5>
+    <ul class="footer-links">
+      <li><a href="#">Macro Calculator</a></li>
+      <li><a href="#">Meal Planning</a></li>
+      <li><a href="#">Food Database</a></li>
+      <li><a href="#">Supplement Guide</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Training</h5>
+    <ul class="footer-links">
+      <li><a href="#">Workout Programs</a></li>
+      <li><a href="#">Exercise Library</a></li>
+      <li><a href="#">Recovery Guide</a></li>
+      <li><a href="#">Progress Tracking</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Company</h5>
+    <ul class="footer-links">
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 FitPro. All rights reserved.</p>
+  <p>Built with science. Powered by results.</p>
+</div>
+
+<script>
+  // ── Scroll Animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up, .timeline-item').forEach(el => observer.observe(el));
+
+  // ── Calculator ──
+  function calculate() {
+    const age = parseFloat(document.getElementById('age').value);
+    const sex = document.getElementById('sex').value;
+    const weight = parseFloat(document.getElementById('weight').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const activity = parseFloat(document.getElementById('activity').value);
+    const goal = document.getElementById('goal').value;
+
+    if (!age || !weight || !height) {
+      alert('Please fill in all fields.');
+      return;
+    }
+
+    // BMI
+    const bmi = weight / ((height / 100) ** 2);
+    let bmiCat = '';
+    let bmiColor = '';
+    if (bmi < 18.5) { bmiCat = 'Underweight'; bmiColor = '#3498db'; }
+    else if (bmi < 25) { bmiCat = 'Normal Weight ✓'; bmiColor = '#2ecc71'; }
+    else if (bmi < 30) { bmiCat = 'Overweight'; bmiColor = '#f39c12'; }
+    else { bmiCat = 'Obese'; bmiColor = '#e74c3c'; }
+
+    // BMR (Mifflin-St Jeor)
+    let bmr;
+    if (sex === 'male') {
+      bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+    } else {
+      bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+    }
+
+    let tdee = bmr * activity;
+    let calories = tdee;
+    let goalLabel = '';
+
+    if (goal === 'cut') { calories = tdee - 400; goalLabel = '🔥 Fat Loss'; }
+    else if (goal === 'bulk') { calories = tdee + 350; goalLabel = '💪 Muscle Gain'; }
+    else { goalLabel = '⚖️ Maintenance'; }
+
+    const protein = Math.round(weight * 2.0);
+    const proteinCal = protein * 4;
+    const fat = Math.round(weight * 1.0);
+    const fatCal = fat * 9;
+    const carbsCal = Math.round(calories - proteinCal - fatCal);
+    const carbs = Math.round(carbsCal / 4);
+
+    document.getElementById('bmi-val').textContent = bmi.toFixed(1);
+    document.getElementById('bmi-val').style.color = bmiColor;
+    document.getElementById('bmi-cat').textContent = bmiCat;
+    document.getElementById('cal-val').textContent = `${Math.round(calories)} kcal / day — ${goalLabel}`;
+    document.getElementById('macro-breakdown').innerHTML =
+      `<strong>Protein:</strong> ${protein}g &nbsp;|&nbsp; <strong>Carbs:</strong> ${carbs}g &nbsp;|&nbsp; <strong>Fats:</strong> ${fat}g<br>
+       <span style="font-size:0.78rem;color:#999">TDEE: ${Math.round(tdee)} kcal • BMR: ${Math.round(bmr)} kcal</span>`;
+
+    const result = document.getElementById('result');
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ── Nav active link ──
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.boxShadow = '0 4px 40px rgba(0,0,0,0.08)';
+    } else {
+      nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.04)';
+    }
+  });
+</script>
+</body>
+</html>
